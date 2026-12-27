@@ -1,0 +1,68 @@
+{
+  "id": "ep01",
+  "title": "ทำไมแบรนด์ที่ปั๊มคอนเทนต์ AI ล้วนถึงขายของไม่ออก?",
+  "pillar": "Business · Marketing · Tech",
+  "sponsorFit": "AI Tools / SaaS / Marketing Tech",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+6%",
+  "mascotMood": "talking",
+  "accentColor": "#E14D43",
+  "secondaryColor": "#1A6D8A",
+  "scenes": [
+    {
+      "id": "hook",
+      "kicker": "BUSINESS × TECH REALITY",
+      "headline": "ปั๊มคลิป AI วันละ 10 คลิป\nทำไมยอดขายยังตก?",
+      "subline": "บทเรียนการตลาดยุค 2026–2027",
+      "statBadge": "0–3 วิ · Hook",
+      "visualType": "alert-card",
+      "speech": "ปีสองพันยี่สิบหก ใครๆ ก็ใช้เอไอปั๊มคลิปได้วันละสิบคลิป... แต่ทำไมหลายแบรนด์ถึงยิ่งทำ ยิ่งขายของไม่ออก?",
+      "mascotScale": 1.05,
+      "mascotSide": "right"
+    },
+    {
+      "id": "problem",
+      "kicker": "01 · COMMODITY TRAP",
+      "headline": "เมื่อทุกคนผลิตได้ฟรี\nความสนใจคนดู = ศูนย์",
+      "subline": "คอนเทนต์ซ้ำซากโดนปัดทิ้งใน 1.5 วินาที",
+      "statBadge": "Supply ล้นตลาด",
+      "visualType": "chart-drop",
+      "speech": "เพราะเมื่อทุกคนผลิตคอนเทนต์แบบเดียวกันได้ในราคาศูนย์บาท ทั้งอัลกอริทึมและคนดูจะเริ่มเมินงานที่ไร้ตัวตนทันที",
+      "mascotScale": 0.95,
+      "mascotSide": "left"
+    },
+    {
+      "id": "insight",
+      "kicker": "02 · COMPETITIVE MOAT",
+      "headline": "Taste + Trust\nคือสินทรัพย์ที่แพงที่สุด",
+      "subline": "แบรนด์จ่ายเงินให้ 'มุมมอง' ไม่ใช่แค่ปริมาณ",
+      "statBadge": "Brand Value",
+      "visualType": "pillar-cards",
+      "speech": "สิ่งที่มีค่าที่สุดในยุคเอไอ ไม่ใช่ความเร็วในการปั๊มงาน แต่คือรสนิยมในการเล่าเรื่อง และความน่าเชื่อถือของแบรนด์",
+      "mascotScale": 1.0,
+      "mascotSide": "right"
+    },
+    {
+      "id": "strategy",
+      "kicker": "03 · WINNING WORKFLOW",
+      "headline": "ใช้ AI ทำงานซ้ำ\nใช้คนคุมจุดขาย",
+      "subline": "System คิดและเรนเดอร์ + Human คุมรสชาติ",
+      "statBadge": "80/20 Rule",
+      "visualType": "workflow-steps",
+      "speech": "แบรนด์ที่โตจริง ใช้เอไอแค่ช่วยลดงานซ้ำหลังบ้าน แล้วเอาเวลามาคิดมุมมองกับภาพจำที่คู่แข่งก๊อปปี้ไม่ได้",
+      "mascotScale": 1.0,
+      "mascotSide": "left"
+    },
+    {
+      "id": "cta",
+      "kicker": "MINICHEESE TAKEAWAY",
+      "headline": "AI ทำให้เร็วขึ้น 10x\nตัวตนทำให้สปอนเซอร์จ่าย",
+      "subline": "กดติดตามไว้ EP หน้าเจาะจิตวิทยาสี Brand CI",
+      "statBadge": "Follow EP.2",
+      "visualType": "cta-card",
+      "speech": "จำไว้ว่าเอไอทำให้คุณเร็วขึ้นสิบเท่า แต่ตัวตนของคุณต่างหากที่ทำให้สปอนเซอร์ยอมจ่าย กดติดตามไว้ เดี๋ยวอีพีหน้ามาเจาะสูตรต่อครับ",
+      "mascotScale": 1.08,
+      "mascotSide": "center"
+    }
+  ]
+}

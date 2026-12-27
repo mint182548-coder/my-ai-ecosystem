@@ -1,0 +1,45 @@
+{
+  "id": "ep03",
+  "title": "เบื้องหลัง Surge Pricing: ทำไมวันฝนตกค่าส่งอาหารถึงแพงขึ้น?",
+  "pillar": "Business · Data & ML",
+  "sponsorFit": "Fintech / Tech / Data Platform",
+  "voice": "th-TH-NiwatNeural",
+  "rate": "+6%",
+  "accentColor": "#06C755",
+  "secondaryColor": "#0F172A",
+  "scenes": [
+    {
+      "id": "hook",
+      "kicker": "TECH × BUSINESS CASE",
+      "headline": "ฝนตกปุ๊บ ค่าส่งพุ่งปั๊บ\nAI คำนวณยังไง?",
+      "subline": "เจาะระบบ Supply-Demand ของแอป Delivery",
+      "statBadge": "0–3 วิ · Hook",
+      "visualType": "alert-card",
+      "speech": "เคยสงสัยไหมครับว่าทำไมพอฝนเริ่มตกปุ๊บ ค่าส่งอาหารในแอปถึงพุ่งขึ้นทันที นี่คือเกมของดาต้าและแมชชีนเลิร์นนิงครับ",
+      "mascotScale": 1.05,
+      "mascotSide": "right"
+    },
+    {
+      "id": "insight",
+      "kicker": "01 · DYNAMIC PRICING",
+      "headline": "คนสั่งเพิ่ม 3 เท่า\nแต่ Rider ลดลงครึ่งหนึ่ง",
+      "subline": "ML พยากรณ์โซนฝนตกเพื่อดึง Rider กลับเข้าพื้นที่",
+      "statBadge": "Supply vs Demand",
+      "visualType": "workflow-steps",
+      "speech": "วันฝนตกคนสั่งอาหารเพิ่มขึ้นหลายเท่า แต่จำนวนไรเดอร์ลดลง โมเดลจึงต้องปรับราคาแบบเรียลไทม์เพื่อจูงใจให้ไรเดอร์รับงาน",
+      "mascotScale": 1.0,
+      "mascotSide": "left"
+    },
+    {
+      "id": "cta",
+      "kicker": "MINICHEESE TAKEAWAY",
+      "headline": "ธุรกิจยุคใหม่แข่งกันที่\nใครอ่าน Data เร็วกว่า",
+      "subline": "ติดตามไว้ เดี๋ยวพาดูเคส ML จากโปรเจกต์จริง",
+      "statBadge": "Follow EP.4",
+      "visualType": "cta-card",
+      "speech": "นี่คือเหตุผลที่คนทำธุรกิจยุคนี้ต้องเข้าใจทั้งการตลาดและดาต้า กดติดตามไว้ เดี๋ยวมาเล่าเคสจริงให้ฟังอีกครับ",
+      "mascotScale": 1.05,
+      "mascotSide": "center"
+    }
+  ]
+}
