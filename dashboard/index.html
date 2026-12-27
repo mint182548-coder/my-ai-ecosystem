@@ -467,6 +467,18 @@
     </form>
   </dialog>
 
+  <!-- MODAL 4: 9:16 VIDEO PREVIEW -->
+  <dialog id="videoDialog" closedby="any" aria-labelledby="videoDialogTitle" class="dialog-wide">
+    <div class="dialog-head">
+      <h2 id="videoDialogTitle">MiniCheese 9:16 Studio Preview</h2>
+      <button type="button" class="icon-close" data-close-dialog="videoDialog" aria-label="ปิดหน้าต่าง">✕</button>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:0.85rem;">
+      <video id="studioVideoPlayer" controls playsinline style="max-height:68vh; aspect-ratio:9/16; border-radius:14px; background:#16181d;"></video>
+      <a id="studioVideoDownload" href="../studio/output/ep01_minicheese_9x16.mp4" download class="btn btn-primary">ดาวน์โหลดไฟล์ .mp4 (1080×1920)</a>
+    </div>
+  </dialog>
+
   <script src="./app.js" type="module"></script>
 </body>
 </html>

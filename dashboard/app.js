@@ -1,4 +1,4 @@
-const STATIC_STORAGE_KEY = 'my_ai_ecosystem_static_v1';
+const STATIC_STORAGE_KEY = 'my_ai_ecosystem_static_v2';
 const STATIC_MD_PATHS = [
   'memory/content-tracker.md',
   'memory/learnings-pruned.md',
@@ -315,7 +315,10 @@ function renderContentStudio() {
         </td>
         <td data-label="RSI Metrics">${Number(c.views || 0).toLocaleString()} views · ${Number(c.retention3s || 0)}% · ฿${Number(c.revenueThb || 0).toLocaleString()}</td>
         <td data-label="จัดการ">
-          <button type="button" class="btn btn-secondary btn-sm btn-edit-content" data-id="${esc(c.id)}">อัปเดต RSI</button>
+          <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+            ${c.id === 'ep01' ? `<button type="button" class="btn btn-primary btn-sm btn-watch-video" data-src="../studio/output/ep01_minicheese_9x16.mp4" data-title="${esc(c.title)}">ดูคลิป 9:16</button>` : ''}
+            <button type="button" class="btn btn-secondary btn-sm btn-edit-content" data-id="${esc(c.id)}">อัปเดต RSI</button>
+          </div>
         </td>
       </tr>
     `;
@@ -548,6 +551,17 @@ function bindEvents() {
       await openMdFile(mdBtn.dataset.mdPath);
       return;
     }
+    const watchBtn = e.target.closest('.btn-watch-video');
+    if (watchBtn) {
+      const dlg = document.getElementById('videoDialog');
+      const player = document.getElementById('studioVideoPlayer');
+      const dl = document.getElementById('studioVideoDownload');
+      document.getElementById('videoDialogTitle').textContent = watchBtn.dataset.title || 'MiniCheese 9:16 Studio Preview';
+      player.src = watchBtn.dataset.src;
+      dl.href = watchBtn.dataset.src;
+      dlg.showModal();
+      return;
+    }
     const editContentBtn = e.target.closest('.btn-edit-content');
     if (editContentBtn) {
       const item = state.ecosystem.content.find((c) => c.id === editContentBtn.dataset.id);
@@ -562,6 +576,11 @@ function bindEvents() {
       document.getElementById('cntRevenue').value = item.revenueThb || 0;
       document.getElementById('contentDialog').showModal();
     }
+  });
+
+  document.getElementById('videoDialog')?.addEventListener('close', () => {
+    const player = document.getElementById('studioVideoPlayer');
+    if (player) player.pause();
   });
 
   // Add Loop 1 / Loop 2 company modal

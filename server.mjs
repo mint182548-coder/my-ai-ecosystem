@@ -17,7 +17,8 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
-  '.webp': 'image/webp'
+  '.webp': 'image/webp',
+  '.mp4': 'video/mp4'
 };
 
 function sendJson(res, statusCode, payload) {
@@ -179,12 +180,23 @@ async function handleApi(req, res, urlObj) {
 }
 
 async function handleStatic(res, pathname) {
-  const cleanPath = pathname === '/' ? '/index.html' : pathname;
-  const resolved = path.resolve(DASHBOARD_DIR, '.' + cleanPath);
-  if (!resolved.startsWith(path.resolve(DASHBOARD_DIR) + path.sep) && resolved !== path.resolve(DASHBOARD_DIR, 'index.html')) {
-    res.writeHead(403);
-    res.end('Forbidden');
-    return;
+  let resolved;
+  if (pathname.startsWith('/studio/output/') || pathname.startsWith('/studio/assets/')) {
+    const baseStudio = path.resolve(ROOT_DIR, 'studio');
+    resolved = path.resolve(ROOT_DIR, '.' + pathname);
+    if (!resolved.startsWith(baseStudio + path.sep)) {
+      res.writeHead(403);
+      res.end('Forbidden');
+      return;
+    }
+  } else {
+    const cleanPath = pathname === '/' ? '/index.html' : pathname;
+    resolved = path.resolve(DASHBOARD_DIR, '.' + cleanPath);
+    if (!resolved.startsWith(path.resolve(DASHBOARD_DIR) + path.sep) && resolved !== path.resolve(DASHBOARD_DIR, 'index.html')) {
+      res.writeHead(403);
+      res.end('Forbidden');
+      return;
+    }
   }
   try {
     const content = await fs.readFile(resolved);
