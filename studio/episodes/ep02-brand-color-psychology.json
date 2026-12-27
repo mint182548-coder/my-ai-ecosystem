@@ -3,8 +3,10 @@
   "title": "ทำไมแค่เปลี่ยน 'สี' ยอดคลิกแบรนด์ถึงพุ่ง? จิตวิทยา Brand CI",
   "pillar": "Marketing · Brand Design",
   "sponsorFit": "Design / Canva / E-commerce Tools",
-  "voice": "th-TH-NiwatNeural",
+  "voice": "Fola",
+  "fallbackVoice": "th-TH-PremwadeeNeural",
   "rate": "+6%",
+  "speakerPersona": "female-friendly-smart",
   "accentColor": "#0EA5E9",
   "secondaryColor": "#0F172A",
   "scenes": [
@@ -15,8 +17,8 @@
       "subline": "จิตวิทยา Brand CI ที่นักการตลาดใช้จริง",
       "statBadge": "0–3 วิ · Hook",
       "visualType": "alert-card",
-      "speech": "รู้ไหมครับว่าแค่เปลี่ยนสีแบรนด์ให้ถูกจังหวะสมองคนดู ยอดคลิกกับความน่าเชื่อถือสามารถเปลี่ยนได้ทันที",
-      "mascotScale": 1.05,
+      "gesture": "wave",
+      "speech": "รู้ไหมคะว่าแค่เปลี่ยนสีแบรนด์ให้ถูกจังหวะสมองคนดู ยอดคลิกกับความน่าเชื่อถือสามารถเปลี่ยนได้ทันทีเลยค่ะ",
       "mascotSide": "right"
     },
     {
@@ -26,8 +28,8 @@
       "subline": "สีมาก่อนข้อความเสมอในฟีดแนวตั้ง",
       "statBadge": "50ms Rule",
       "visualType": "pillar-cards",
-      "speech": "งานวิจัยด้านพฤติกรรมผู้บริโภคชี้ว่า คนดูตัดสินความน่าเชื่อถือจากภาพและสีภายในเสี้ยววินาที ก่อนจะอ่านข้อความด้วยซ้ำ",
-      "mascotScale": 1.0,
+      "gesture": "point",
+      "speech": "งานวิจัยด้านพฤติกรรมผู้บริโภคชี้ว่า คนดูตัดสินความน่าเชื่อถือจากภาพและสีภายในเสี้ยววินาที ก่อนจะอ่านข้อความด้วยซ้ำนะคะ",
       "mascotSide": "left"
     },
     {
@@ -37,8 +39,8 @@
       "subline": "เซฟเก็บไว้ใช้ทำพอร์ตและแบรนด์ของคุณ",
       "statBadge": "Save & Follow",
       "visualType": "cta-card",
-      "speech": "ลองใช้กฎหนึ่งสีหลักกับหนึ่งสีเน้นในทุกงานของคุณดูนะครับ แล้วคอมเมนต์บอกหน่อยว่าแบรนด์ที่คุณชอบสีอะไร",
-      "mascotScale": 1.05,
+      "gesture": "wave",
+      "speech": "ลองใช้กฎหนึ่งสีหลักกับหนึ่งสีเน้นในทุกงานของเราดูนะคะ แล้วคอมเมนต์บอกชีสหน่อยว่าแบรนด์ที่ชอบใช้สีอะไรกันบ้าง",
       "mascotSide": "center"
     }
   ]
