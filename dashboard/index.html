@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My AI Ecosystem — Phonphat S. | KKUIC</title>
+  <meta name="description" content="Personal AI Ecosystem dashboard for Loop 1 Thailand Internship, Loop 2 Overseas CWIE & Wei yang MOU, Vertical Content Studio, and Markdown Memory.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231a6d8a'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='18' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Workspace navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">A</div>
+        <div class="brand-text">
+          <span class="brand-title">AI Ecosystem</span>
+          <span class="brand-sub">State of AI 2026 Architecture</span>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Primary sections">
+        <button type="button" class="nav-item" data-view="overview" aria-current="page">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Overview &amp; Network</span>
+        </button>
+        <button type="button" class="nav-item" data-view="loop1">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="19" cy="17" r="2"/></svg>
+          <span>Loop 1: Thailand (มิ.ย.)</span>
+        </button>
+        <button type="button" class="nav-item" data-view="loop2">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+          <span>Loop 2: Overseas CWIE</span>
+        </button>
+        <button type="button" class="nav-item" data-view="content">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="m10.5 9.5 4.5 2.5-4.5 2.5v-5Z"/></svg>
+          <span>Content Studio (9:16)</span>
+        </button>
+        <button type="button" class="nav-item" data-view="memory">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>
+          <span>Memory &amp; Guardrails</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="guardrail-box">
+          <div class="guardrail-title">Human Gate Active</div>
+          <p>ห้าม AI ส่งอีเมลจริงหรือโพสต์โซเชียลโดยไม่ผ่านการตรวจ 100%</p>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-meta">
+          <span id="memoryFootprintChip" class="meta-chip">Memory: Loading...</span>
+          <span id="saveStatusChip" class="meta-chip meta-chip-ok">Synced</span>
+        </div>
+        <div class="profile-pill">
+          <div class="avatar" aria-hidden="true">PS</div>
+          <div class="profile-info">
+            <strong id="userName">Phonphat S.</strong>
+            <span id="userAffil">KKUIC | Year 3 · IE</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-area">
+        <!-- VIEW 1: OVERVIEW -->
+        <section id="view-overview" class="view-panel" aria-labelledby="h-overview">
+          <div class="page-head">
+            <div>
+              <h1 id="h-overview">My AI Ecosystem</h1>
+              <p class="subtitle">1 Orchestrator + 3 Practical Loops · Simple Markdown Memory + Human Guardrails</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-secondary" id="btnQuickPrune">Prune Memory Log</button>
+              <button type="button" class="btn btn-primary" data-jump="loop2">ติดตามเคส Wei yang</button>
+            </div>
+          </div>
+
+          <div class="network-banner">
+            <div class="network-header">
+              <div>
+                <h2>Orbital Loop Architecture</h2>
+                <p>คลิกที่โหนดเพื่อสลับเข้าสู่ Workspace ของแต่ละลูป (ยึดหลัก Token Economics: ใช้โค้ดและไฟล์ .md แทน Swarm ฟุ่มเฟือย)</p>
+              </div>
+              <span class="badge badge-teal">Orchestrator Active</span>
+            </div>
+            <div class="orbital-grid" role="list">
+              <button type="button" class="orbit-node orbit-center" data-jump="memory" role="listitem">
+                <span class="node-kicker">Core Memory</span>
+                <strong>Markdown LLM Wiki</strong>
+                <span id="orbitMemoryMeta" class="node-meta">6 files · Human Gate</span>
+              </button>
+              <button type="button" class="orbit-node" data-jump="loop1" role="listitem">
+                <span class="node-kicker">Loop 1 · มิ.ย. (ไทย)</span>
+                <strong>Thailand Internship</strong>
+                <span id="orbitLoop1Meta" class="node-meta">0 targets · CI Tailor</span>
+              </button>
+              <button type="button" class="orbit-node orbit-priority" data-jump="loop2" role="listitem">
+                <span class="node-kicker">Loop 2 · ส.ค. (4 เดือน)</span>
+                <strong>Overseas CWIE &amp; Wei yang</strong>
+                <span id="orbitLoop2Meta" class="node-meta">MOU + ทุน CIWIE มข.</span>
+              </button>
+              <button type="button" class="orbit-node" data-jump="content" role="listitem">
+                <span class="node-kicker">Goal 2 · 9:16 Video</span>
+                <strong>Vertical Content &amp; RSI</strong>
+                <span id="orbitContentMeta" class="node-meta">0 clips · Monetization</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="overview-cards">
+            <article class="card">
+              <div class="card-head">
+                <h3>Loop 1 — Thailand (เริ่ม มิ.ย.)</h3>
+                <span class="badge badge-neutral">ไม่เก็บเกรด</span>
+              </div>
+              <p class="card-desc">คัดกรองตำแหน่ง ดึง Brand CI Color และเรียงโปรเจกต์ KKUIC ให้ตรง JD อัตโนมัติ</p>
+              <div class="kpi-row">
+                <div><span class="kpi-val" id="kpiLoop1Total">0</span><span class="kpi-lbl">บริษัทเป้าหมาย</span></div>
+                <div><span class="kpi-val" id="kpiLoop1Tailored">0</span><span class="kpi-lbl">ปรับ CI / พร้อมตรวจ</span></div>
+              </div>
+              <button type="button" class="btn btn-link" data-jump="loop1">จัดการ Loop 1 →</button>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Loop 2 — Overseas CWIE (เริ่ม ส.ค.)</h3>
+                <span class="badge badge-amber">เก็บเกรด + ทุน CIWIE</span>
+              </div>
+              <p class="card-desc" id="overviewWeiYangSummary">Wei yang Partner Organization (กำลังทำ MOU กับ KKUIC) — 4 เดือนเต็ม</p>
+              <div class="progress-wrap">
+                <div class="progress-labels">
+                  <span>ความพร้อมเอกสาร CWIE &amp; ทุน มข.</span>
+                  <strong id="kpiCwiePct">0%</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill" id="kpiCwieBar" style="width:0%"></div></div>
+              </div>
+              <button type="button" class="btn btn-link" data-jump="loop2">เปิด Checklist &amp; Wei yang →</button>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Goal 2 — Vertical Content (9:16)</h3>
+                <span class="badge badge-teal">Monetization + RSI</span>
+              </div>
+              <p class="card-desc">คิดฮุก-สคริปต์ 45 วิ คุมคุณภาพก่อนทำแอนิเมชั่น และเก็บสถิติปรับลูปทุกสัปดาห์</p>
+              <div class="kpi-row">
+                <div><span class="kpi-val" id="kpiContentTotal">0</span><span class="kpi-lbl">ตอนในคิว</span></div>
+                <div><span class="kpi-val" id="kpiContentRevenue">฿0</span><span class="kpi-lbl">รายได้สะสม</span></div>
+              </div>
+              <button type="button" class="btn btn-link" data-jump="content">เปิด Content Studio →</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- VIEW 2: LOOP 1 THAILAND -->
+        <section id="view-loop1" class="view-panel" hidden aria-labelledby="h-loop1">
+          <div class="page-head">
+            <div>
+              <h1 id="h-loop1">Loop 1: Thailand Internship (เริ่ม มิ.ย.)</h1>
+              <p class="subtitle">ฝึกด้วยตัวเอง ไม่เก็บเกรด · โฟกัสความเร็ว + ปรับ Resume / Portfolio ตาม Brand CI สีบริษัท</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-primary" id="btnAddLoop1">+ เพิ่มบริษัทฝึกงานไทย</button>
+            </div>
+          </div>
+
+          <div class="toolbar">
+            <label class="filter-label" for="filterLoop1Stage">กรองสถานะ:</label>
+            <select id="filterLoop1Stage" class="input-control input-compact">
+              <option value="all">ทั้งหมด</option>
+              <option value="Scout">Scout</option>
+              <option value="Tailor CI">Tailor CI</option>
+              <option value="Review Gate">Review Gate</option>
+              <option value="Applied">Applied</option>
+              <option value="Interview">Interview</option>
+            </select>
+          </div>
+
+          <div class="card card-flush">
+            <div tabindex="0" role="region" aria-labelledby="cap-loop1" class="table-wrapper">
+              <table>
+                <caption id="cap-loop1" class="visually-hidden">ตารางติดตามที่ฝึกงานไทย Loop 1</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">บริษัท</th>
+                    <th scope="col">ตำแหน่ง</th>
+                    <th scope="col">Brand CI Colors</th>
+                    <th scope="col">สถานะ</th>
+                    <th scope="col">การทำงาน</th>
+                  </tr>
+                </thead>
+                <tbody id="loop1TableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: LOOP 2 OVERSEAS CWIE -->
+        <section id="view-loop2" class="view-panel" hidden aria-labelledby="h-loop2">
+          <div class="page-head">
+            <div>
+              <h1 id="h-loop2">Loop 2: Overseas Co-op &amp; ทุน CIWIE (เริ่ม ส.ค. · 4 เดือน)</h1>
+              <p class="subtitle">ฝึกงานต่างประเทศเก็บเกรดหลักสูตร KKUIC IE CWIE + ขอทุน CIWIE มข. / AIMS</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-primary" id="btnAddLoop2">+ เพิ่มพาร์ทเนอร์ต่างประเทศ</button>
+            </div>
+          </div>
+
+          <div class="two-col-grid">
+            <article class="card">
+              <div class="card-head">
+                <h2>Priority Case: Wei yang (KKUIC MOU)</h2>
+                <span class="badge badge-amber" id="wyStageBadge">Priority Follow-up</span>
+              </div>
+              <p class="card-desc">องค์กรที่ KKUIC กำลังทำ MOU ด้วย — ต้องคุมระยะเวลาครบ 4 เดือน (ส.ค.–พ.ย./ธ.ค.) และตรวจเมลเอง 100%</p>
+
+              <div class="wy-draft-box">
+                <label for="wyEmailDraft" class="field-label">ร่างอีเมล Follow-up (Human Gate — แก้ไขก่อนก๊อปส่งเอง)</label>
+                <textarea id="wyEmailDraft" class="input-control mono-textarea" rows="5"></textarea>
+                <div class="wy-actions">
+                  <button type="button" class="btn btn-secondary" id="btnSaveWyDraft">บันทึกร่างอีเมล</button>
+                  <button type="button" class="btn btn-primary" id="btnCopyWyDraft">คัดลอกร่างอีเมล</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h2>Checklist เกณฑ์เก็บเกรด CWIE &amp; ทุน CIWIE มข.</h2>
+                <span class="badge badge-teal" id="cwieBadgeRatio">0/5 ครบแล้ว</span>
+              </div>
+              <ul id="cwieChecklist" class="checklist"></ul>
+              <p class="hint-inline">ข้อมูลส่วนนี้ผูกกับ <code class="inline-code">memory/wei-yang-mou.md</code> และ <code class="inline-code">profile.md</code></p>
+            </article>
+          </div>
+
+          <div class="card card-flush" style="margin-top: 1.25rem;">
+            <div tabindex="0" role="region" aria-labelledby="cap-loop2" class="table-wrapper">
+              <table>
+                <caption id="cap-loop2" class="visually-hidden">ตารางองค์กร Co-op ต่างประเทศ Loop 2</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">องค์กร / พาร์ทเนอร์</th>
+                    <th scope="col">ประเทศ / ทุน</th>
+                    <th scope="col">ตำแหน่ง</th>
+                    <th scope="col">สถานะ</th>
+                    <th scope="col">การทำงาน</th>
+                  </tr>
+                </thead>
+                <tbody id="loop2TableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: GOAL 2 CONTENT STUDIO -->
+        <section id="view-content" class="view-panel" hidden aria-labelledby="h-content">
+          <div class="page-head">
+            <div>
+              <h1 id="h-content">Goal 2: Vertical Content Studio (9:16)</h1>
+              <p class="subtitle">ลูปคิดคอนเทนต์ทำเงิน → คิดฮุก &amp; สคริปต์ 45 วิ → Human Gate → แอนิเมชั่น → โพสต์ &amp; RSI</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-primary" id="btnAddContent">+ เพิ่มไอเดียคลิปสั้น</button>
+            </div>
+          </div>
+
+          <div class="overview-cards" style="margin-bottom: 1.25rem;">
+            <article class="card">
+              <span class="kpi-lbl">สคริปต์ทั้งหมดใน Pipeline</span>
+              <div class="kpi-val" id="contentStatCount">0</div>
+            </article>
+            <article class="card">
+              <span class="kpi-lbl">ยอดวิวรวม (RSI Tracking)</span>
+              <div class="kpi-val" id="contentStatViews">0</div>
+            </article>
+            <article class="card">
+              <span class="kpi-lbl">รายได้จาก Affiliate / Product</span>
+              <div class="kpi-val" id="contentStatRev">฿0</div>
+            </article>
+          </div>
+
+          <div class="card card-flush">
+            <div tabindex="0" role="region" aria-labelledby="cap-content" class="table-wrapper">
+              <table>
+                <caption id="cap-content" class="visually-hidden">ตารางลูปผลิตคลิปสั้นแนวตั้ง Goal 2</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">หัวข้อคลิป &amp; 3-Sec Hook</th>
+                    <th scope="col">แกนทำเงิน (Monetization)</th>
+                    <th scope="col">สถานะในลูป</th>
+                    <th scope="col">RSI (Views / Ret% / ฿)</th>
+                    <th scope="col">จัดการ</th>
+                  </tr>
+                </thead>
+                <tbody id="contentTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: MEMORY & GUARDRAILS -->
+        <section id="view-memory" class="view-panel" hidden aria-labelledby="h-memory">
+          <div class="page-head">
+            <div>
+              <h1 id="h-memory">Memory (.md) &amp; Guardrails</h1>
+              <p class="subtitle">ไฟล์ความจำแบบ Markdown ธรรมดา (LLM Wiki) — แก้ไข บันทึก และ Prune ข้อมูลเก่าเพื่อคุม Token &amp; ความแม่นยำ</p>
+            </div>
+            <div class="head-actions">
+              <button type="button" class="btn btn-secondary" id="btnStampPrune">บันทึก Prune วันนี้</button>
+              <button type="button" class="btn btn-primary" id="btnSaveMdFile">บันทึกไฟล์ .md</button>
+            </div>
+          </div>
+
+          <div class="memory-layout">
+            <aside class="card memory-list-card" aria-label="Markdown files">
+              <h3>ไฟล์ในระบบ</h3>
+              <ul id="mdFileList" class="md-file-list"></ul>
+            </aside>
+
+            <div class="card memory-editor-card">
+              <div class="editor-head">
+                <div>
+                  <strong id="activeMdPath">memory/profile.md</strong>
+                  <span id="activeMdMeta" class="hint-inline">เลือกไฟล์ทางซ้ายเพื่ออ่านหรือแก้ไข</span>
+                </div>
+                <span id="mdDirtyBadge" class="badge badge-neutral">Saved</span>
+              </div>
+              <label for="mdEditorTextarea" class="visually-hidden">เนื้อหาไฟล์ Markdown</label>
+              <textarea id="mdEditorTextarea" class="input-control mono-editor" rows="20" spellcheck="false"></textarea>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL 1: ADD LOOP 1 / LOOP 2 COMPANY -->
+  <dialog id="companyDialog" closedby="any" aria-labelledby="companyDialogTitle">
+    <form id="companyForm" class="dialog-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="companyDialogTitle">เพิ่มบริษัทเป้าหมาย</h2>
+        <button type="button" class="icon-close" data-close-dialog="companyDialog" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <input type="hidden" id="cmpLoopType" value="loop1">
+
+      <div class="field">
+        <label for="cmpName">ชื่อบริษัท / องค์กร</label>
+        <span id="cmpNameHint" class="hint">ระบุชื่อองค์กรที่จะนำมาคำนวณสี CI และประวัติการส่ง</span>
+        <input type="text" id="cmpName" name="company" required minlength="2" aria-describedby="cmpNameHint" data-error="cmpNameError" placeholder="เช่น KBTG หรือ Partner University">
+        <div id="cmpNameError" class="error-msg"><span role="img" aria-label="Error">❌</span> กรุณาระบุชื่อบริษัทหรือองค์กรอย่างน้อย 2 ตัวอักษร</div>
+      </div>
+
+      <div class="field">
+        <label for="cmpRole">ตำแหน่งที่สมัคร</label>
+        <span id="cmpRoleHint" class="hint">เช่น Product Intern, Business Development Co-op</span>
+        <input type="text" id="cmpRole" name="role" required minlength="2" aria-describedby="cmpRoleHint" data-error="cmpRoleError">
+        <div id="cmpRoleError" class="error-msg"><span role="img" aria-label="Error">❌</span> กรุณาระบุตำแหน่งที่ต้องการสมัคร</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="cmpPrimaryColor">สีหลักบริษัท (Brand CI)</label>
+          <span id="cmpColorHint" class="hint">ค่า Hex เช่น #06C755</span>
+          <div class="color-input-group">
+            <input type="color" id="cmpPrimaryPicker" value="#0F5C78" aria-label="เลือกสีหลัก">
+            <input type="text" id="cmpPrimaryColor" required pattern="^#[0-9A-Fa-f]{6}$" value="#0F5C78" aria-describedby="cmpColorHint" data-error="cmpPrimaryError">
+          </div>
+          <div id="cmpPrimaryError" class="error-msg"><span role="img" aria-label="Error">❌</span> ใส่รหัสสี Hex 6 หลัก เช่น #0F5C78</div>
+        </div>
+
+        <div class="field">
+          <label for="cmpSecondaryColor">สีรอง (Secondary)</label>
+          <span id="cmpSecHint" class="hint">ค่า Hex เช่น #0F172A</span>
+          <div class="color-input-group">
+            <input type="color" id="cmpSecondaryPicker" value="#0F172A" aria-label="เลือกสีรอง">
+            <input type="text" id="cmpSecondaryColor" required pattern="^#[0-9A-Fa-f]{6}$" value="#0F172A" aria-describedby="cmpSecHint" data-error="cmpSecError">
+          </div>
+          <div id="cmpSecError" class="error-msg"><span role="img" aria-label="Error">❌</span> ใส่รหัสสี Hex 6 หลัก เช่น #0F172A</div>
+        </div>
+      </div>
+
+      <div class="field" id="cmpExtraWrap">
+        <label for="cmpExtra">ประเทศ / โครงการทุน (สำหรับ Loop 2) หรือ คีย์เวิร์ด JD</label>
+        <span id="cmpExtraHint" class="hint">คั่นคีย์เวิร์ดด้วยจุลภาค เช่น ai, strategy, marketing, data</span>
+        <input type="text" id="cmpExtra" value="business, strategy, ai" aria-describedby="cmpExtraHint">
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" data-close-dialog="companyDialog">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary">บันทึกเข้าระบบ</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- MODAL 2: RESUME CI TAILOR PREVIEW -->
+  <dialog id="tailorDialog" class="dialog-wide" closedby="any" aria-labelledby="tailorDialogTitle">
+    <div class="dialog-head">
+      <h2 id="tailorDialogTitle">Resume &amp; Portfolio Brand CI Preview</h2>
+      <button type="button" class="icon-close" data-close-dialog="tailorDialog" aria-label="ปิดหน้าต่าง">✕</button>
+    </div>
+    <p class="subtitle" style="margin-bottom: 1rem;">ระบบจัดอันดับโปรเจกต์จริงจาก <code class="inline-code">memory/profile.md</code> และปรับธีมสีตามบริษัทโดยไม่สร้างข้อมูลเท็จ</p>
+    <div id="tailorPreviewSheet" class="resume-preview-sheet"></div>
+    <div class="dialog-actions" style="margin-top: 1rem;">
+      <button type="button" class="btn btn-secondary" data-close-dialog="tailorDialog">ปิด</button>
+      <button type="button" class="btn btn-primary" id="btnPrintTailor">พิมพ์ / Export PDF</button>
+    </div>
+  </dialog>
+
+  <!-- MODAL 3: ADD CONTENT / EDIT RSI -->
+  <dialog id="contentDialog" closedby="any" aria-labelledby="contentDialogTitle">
+    <form id="contentForm" class="dialog-form" novalidate>
+      <div class="dialog-head">
+        <h2 id="contentDialogTitle">เพิ่มไอเดียคลิปสั้น (9:16)</h2>
+        <button type="button" class="icon-close" data-close-dialog="contentDialog" aria-label="ปิดหน้าต่าง">✕</button>
+      </div>
+      <input type="hidden" id="cntEditId" value="">
+
+      <div class="field">
+        <label for="cntTitle">ชื่อคลิป / ประเด็นความรู้</label>
+        <span id="cntTitleHint" class="hint">หัวข้อที่ช่วยแก้ปัญหาจริงให้คนดูและเชื่อมเข้าทางทำเงินได้</span>
+        <input type="text" id="cntTitle" required minlength="4" aria-describedby="cntTitleHint" data-error="cntTitleError">
+        <div id="cntTitleError" class="error-msg"><span role="img" aria-label="Error">❌</span> กรุณาระบุชื่อคลิปอย่างน้อย 4 ตัวอักษร</div>
+      </div>
+
+      <div class="field">
+        <label for="cntHook">3-Second Hook (ประโยคเปิด 3 วิแรก)</label>
+        <span id="cntHookHint" class="hint">ประโยคหยุดนิ้วก่อนเข้าเนื้อหา 1-2-3</span>
+        <input type="text" id="cntHook" required minlength="4" aria-describedby="cntHookHint" data-error="cntHookError">
+        <div id="cntHookError" class="error-msg"><span role="img" aria-label="Error">❌</span> กรุณาระบุ Hook สำหรับ 3 วินาทีแรก</div>
+      </div>
+
+      <div class="field">
+        <label for="cntMonetization">แกนทำเงิน (Monetization Route)</label>
+        <span id="cntMonHint" class="hint">เช่น Affiliate ตะกร้า, Digital Product, หรือ Sponsor</span>
+        <input type="text" id="cntMonetization" required value="Digital Product / Affiliate" aria-describedby="cntMonHint" data-error="cntMonError">
+        <div id="cntMonError" class="error-msg"><span role="img" aria-label="Error">❌</span> ระบุช่องทางสร้างรายได้ของคลิปนี้</div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="cntViews">Views (RSI)</label>
+          <input type="number" id="cntViews" min="0" value="0">
+        </div>
+        <div class="field">
+          <label for="cntRetention">3s Ret (%)</label>
+          <input type="number" id="cntRetention" min="0" max="100" value="0">
+        </div>
+        <div class="field">
+          <label for="cntRevenue">รายได้ (฿)</label>
+          <input type="number" id="cntRevenue" min="0" value="0">
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary" data-close-dialog="contentDialog">ยกเลิก</button>
+        <button type="submit" class="btn btn-primary">บันทึกคลิป</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./app.js" type="module"></script>
+</body>
+</html>

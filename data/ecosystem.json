@@ -1,0 +1,186 @@
+{
+  "user": {
+    "name": "Phonphat S.",
+    "affiliation": "KKUIC | Year 3",
+    "major": "International Entrepreneurship (IE)",
+    "roleBadge": "Google Student Ambassador (GSA)",
+    "englishGoal": "EnglishScore Core Skills (Target C1+)"
+  },
+  "projects": [
+    {
+      "id": "proj-yamazaki",
+      "title": "Yamazaki Competitor Analysis",
+      "category": "Strategy & Research",
+      "tags": ["competitor", "strategy", "retail", "market research", "business"],
+      "highlight": "วิเคราะห์คู่แข่งและการวางตำแหน่งแบรนด์เชิงลึกในตลาดเบเกอรี่"
+    },
+    {
+      "id": "proj-chacoalnic",
+      "title": "Chacoalnic Marketing Plan",
+      "category": "Marketing & Growth",
+      "tags": ["marketing", "branding", "campaign", "growth", "social"],
+      "highlight": "วางแผนการตลาด กลยุทธ์การสื่อสาร และแผนเปิดตัวสินค้าครบวงจร"
+    },
+    {
+      "id": "proj-rain-ml",
+      "title": "Rain Delivery Rider ML Predictions",
+      "category": "Data & AI",
+      "tags": ["machine learning", "data", "ai", "operations", "product", "analytics"],
+      "highlight": "สร้างโมเดล ML คาดการณ์พฤติกรรมและซัพพลายไรเดอร์ช่วงฝนตก"
+    },
+    {
+      "id": "proj-gsa",
+      "title": "Google Student Ambassador (GSA) Studio",
+      "category": "Content & Community",
+      "tags": ["tiktok", "ai", "community", "content", "ambassador", "leadership"],
+      "highlight": "ผลิตคอนเทนต์สั้นแนวตั้งและแคมเปญ AI ประจำสัปดาห์ในมหาวิทยาลัย"
+    },
+    {
+      "id": "proj-survey",
+      "title": "Working-Adult Survey (n=150)",
+      "category": "Consumer Research",
+      "tags": ["survey", "research", "insights", "data"],
+      "highlight": "เก็บและวิเคราะห์ข้อมูลกลุ่มตัวอย่างวัยทำงาน (112/150)"
+    }
+  ],
+  "loop1": [
+    {
+      "id": "l1-1",
+      "company": "LINE MAN Wongnai (ตัวอย่าง)",
+      "role": "Business / Product Intern",
+      "period": "มิ.ย. – ก.ค. (ไม่เก็บเกรด)",
+      "stage": "Scout",
+      "primaryColor": "#06C755",
+      "secondaryColor": "#0F172A",
+      "keywords": ["product", "operations", "data", "delivery", "business"],
+      "notes": "เหมาะกับโปรเจกต์ Rain Delivery Rider ML Predictions + Yamazaki Competitor Analysis",
+      "updatedAt": "2026-12-27"
+    },
+    {
+      "id": "l1-2",
+      "company": "SCB TechX (ตัวอย่าง)",
+      "role": "AI & Strategy Intern",
+      "period": "มิ.ย. – ก.ค. (ไม่เก็บเกรด)",
+      "stage": "Tailor CI",
+      "primaryColor": "#4E2A84",
+      "secondaryColor": "#F59E0B",
+      "keywords": ["ai", "strategy", "data", "machine learning", "product"],
+      "notes": "ปรับ Resume ธีมม่วง-ทอง พร้อมดันโปรเจกต์ GSA AI & ML Predictions ขึ้นบนสุด",
+      "updatedAt": "2026-12-27"
+    },
+    {
+      "id": "l1-3",
+      "company": "Growth Startup / Agency (ตัวอย่าง)",
+      "role": "Growth & Marketing Intern",
+      "period": "มิ.ย. – ก.ค. (ไม่เก็บเกรด)",
+      "stage": "Review Gate",
+      "primaryColor": "#0EA5E9",
+      "secondaryColor": "#0F172A",
+      "keywords": ["marketing", "growth", "content", "tiktok", "social"],
+      "notes": "ดัน Chacoalnic Marketing Plan + GSA TikTok Content ขึ้นนำ",
+      "updatedAt": "2026-12-27"
+    }
+  ],
+  "weiYang": {
+    "partnerName": "Wei yang Partner Organization",
+    "country": "Overseas (KKUIC MOU Pending)",
+    "duration": "4 เดือน (ส.ค. – พ.ย./ธ.ค.)",
+    "scholarship": "ทุน CIWIE มข. + เก็บเกรด KKUIC IE CWIE",
+    "stage": "Priority Follow-up",
+    "lastAction": "ส่งอีเมลติดต่อเบื้องต้นหา Wei yang แล้ว",
+    "nextAction": "ร่างอีเมล Follow-up พร้อมแนบ Resume/Portfolio และอัปเดตสถานะ MOU กับ KKUIC",
+    "emailDraft": "Dear Wei yang,\n\nI hope this email finds you well. Following up on our previous correspondence regarding the 4-month Cooperative Education (CWIE) internship starting this August...\n\n[Human Gate: ตรวจรายละเอียดวันที่และชื่อองค์กรก่อนกดส่งเอง]",
+    "checklist": [
+      { "id": "chk-1", "label": "ยืนยันระยะเวลาฝึกครบ 4 เดือนเต็ม (เริ่ม ส.ค.)", "done": true },
+      { "id": "chk-2", "label": "ติดตามความคืบหน้า MOU ระหว่าง KKUIC กับฝั่ง Wei yang", "done": false },
+      { "id": "chk-3", "label": "เช็ก JD ให้ตรงเกณฑ์เก็บเกรด IE CWIE ของ KKUIC", "done": false },
+      { "id": "chk-4", "label": "สอบ/อัปเดตผล EnglishScore Core Skills (Target C1+)", "done": false },
+      { "id": "chk-5", "label": "ขอ Offer Letter ทางการเพื่อยื่นขอทุน CIWIE มข.", "done": false }
+    ]
+  },
+  "loop2": [
+    {
+      "id": "l2-1",
+      "organization": "Wei yang Partner (กำลัง MOU)",
+      "country": "Overseas",
+      "program": "KKUIC MOU + ทุน CIWIE มข.",
+      "role": "International Entrepreneurship Co-op",
+      "duration": "4 เดือน (เริ่ม ส.ค.)",
+      "stage": "Priority Follow-up",
+      "primaryColor": "#0F5C78",
+      "secondaryColor": "#1E7898",
+      "keywords": ["business", "strategy", "entrepreneurship", "research"],
+      "notes": "เคสหลักจากอีเมลที่เคยส่งหา Wei yang — ต้องตรวจเมลด้วยตัวเองก่อนส่ง"
+    },
+    {
+      "id": "l2-2",
+      "organization": "UEH Partner Network (ตัวอย่าง)",
+      "country": "Vietnam",
+      "program": "UEH / AIMS / CIWIE",
+      "role": "Global BD & Marketing Co-op",
+      "duration": "4 เดือน (เริ่ม ส.ค.)",
+      "stage": "Scout",
+      "primaryColor": "#005E7C",
+      "secondaryColor": "#F97316",
+      "keywords": ["marketing", "business", "competitor", "social"],
+      "notes": "พาร์ทเนอร์เวียดนามตามแนวทาง UEH / AIMS"
+    },
+    {
+      "id": "l2-3",
+      "organization": "Taiwan / China Partner MOU (ตัวอย่าง)",
+      "country": "Taiwan / China",
+      "program": "CIWIE / Partner MOU",
+      "role": "Cross-border E-commerce & AI Co-op",
+      "duration": "4 เดือน (เริ่ม ส.ค.)",
+      "stage": "Scout",
+      "primaryColor": "#1D4ED8",
+      "secondaryColor": "#10B981",
+      "keywords": ["ai", "data", "marketing", "product"],
+      "notes": "เช็กเงื่อนไขระยะเวลา 4 เดือนและเกณฑ์ขอทุน CIWIE ก่อนสมัคร"
+    }
+  ],
+  "content": [
+    {
+      "id": "c-1",
+      "title": "3 วิธีใช้ AI ปรับ Resume ให้ตรงสีและคีย์เวิร์ดบริษัทใน 5 นาที",
+      "pillar": "AI Career & Student Productivity",
+      "monetization": "Digital Product (Resume CI Template Pack)",
+      "hook": "ส่ง Resume เดิมไป 20 ที่แล้วเงียบ? ลองเปลี่ยนแค่ 2 จุดนี้ก่อนกดส่ง!",
+      "script": "Hook (0-3s) -> โชว์ปัญหา ATS & Visual Match -> สาธิตปรับ Keyword + Brand CI สีบริษัท -> CTA คอมเมนต์ 'RESUME' หรือกดลิงก์หน้าโปรไฟล์",
+      "stage": "Script Ready",
+      "platform": "TikTok / Reels / Shorts",
+      "views": 0,
+      "retention3s": 0,
+      "clicks": 0,
+      "revenueThb": 0
+    },
+    {
+      "id": "c-2",
+      "title": "เบื้องหลังการสร้าง 'AI Ecosystem' ช่วยนักศึกษาเตรียมฝึกงานต่างประเทศ",
+      "pillar": "Build in Public / AI Workflow",
+      "monetization": "Affiliate (AI Tools) + Notion/Dashboard Kit",
+      "hook": "เด็กปี 3 มข. ใช้ AI ช่วยเตรียมไปฝึกงาน 4 เดือนที่ต่างประเทศยังไงไม่ให้ชีวิตพัง?",
+      "script": "Hook (0-3s) -> โชว์ปัญหาข้อมูลกระจัดกระจาย -> พาทัวร์ 3 ลูป (Memory .md + Guardrails + Tracker) -> CTA เซฟคลิปนี้ไว้ทำตาม",
+      "stage": "Human Gate",
+      "platform": "TikTok / Reels",
+      "views": 0,
+      "retention3s": 0,
+      "clicks": 0,
+      "revenueThb": 0
+    },
+    {
+      "id": "c-3",
+      "title": "อย่าหาทำ! ปั๊มคลิป AI 100% ถ้าอยากทำเงินจริงในปี 2027",
+      "pillar": "AI Monetization Reality",
+      "monetization": "Affiliate + Sponsor Prep",
+      "hook": "ทำไมช่องที่ปั๊มคลิป AI ล้วนถึงยอดตกและขายของไม่ได้? นี่คือสูตรที่เวิร์คจริง",
+      "script": "Hook (0-3s) -> ยกบทเรียน Token Economics & Human Taste -> แนะสูตร Code Motion + สคริปต์กระชับ -> CTA กดติดตาม EP หน้า",
+      "stage": "Idea",
+      "platform": "TikTok / Shorts",
+      "views": 0,
+      "retention3s": 0,
+      "clicks": 0,
+      "revenueThb": 0
+    }
+  ]
+}
