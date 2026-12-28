@@ -292,7 +292,7 @@ def build_stage_html(
     width: {WIDTH}px;
     height: {HEIGHT}px;
     overflow: hidden;
-    font-family: "Loma", "Noto Sans Thai", "DejaVu Sans", sans-serif;
+    font-family: "Loma", "Noto Sans Thai", "Leelawadee UI", "Tahoma", "DejaVu Sans", sans-serif;
     background: #F6F1E7;
     color: #16181D;
   }}
@@ -840,7 +840,105 @@ window.setTime(0, 0);
 """
 
 
-def render_episode(episode_path: Path):
+def detect_silence_midpoints(wav_path: Path) -> list[float]:
+    """Detect natural pause midpoints in a full-episode Fola audio file using FFmpeg silencedetect."""
+    proc = subprocess.run(
+        [
+            "ffmpeg",
+            "-i",
+            str(wav_path),
+            "-af",
+            "silencedetect=noise=-34dB:d=0.25",
+            "-f",
+            "null",
+            "-",
+        ],
+        capture_output=True,
+        text=True,
+    )
+    starts = [float(x) for x in re.findall(r"silence_start:\s*([0-9.]+)", proc.stderr)]
+    ends = [float(x) for x in re.findall(r"silence_end:\s*([0-9.]+)", proc.stderr)]
+    mids = []
+    for s, e in zip(starts, ends):
+        if s > 0.4:
+            mids.append((s + e) / 2.0)
+    return mids
+
+
+def split_single_audio_to_scenes(src_audio: Path, scenes: list, tmp: Path) -> list[Path]:
+    """Convert and split a single Fola audio file into per-scene WAV clips."""
+    full_wav = tmp / "input_full.wav"
+    run_cmd(["ffmpeg", "-y", "-i", str(src_audio), "-ar", "48000", "-ac", "1", str(full_wav)])
+    total_dur = get_duration(full_wav)
+    n = len(scenes)
+
+    if n <= 1:
+        return [full_wav]
+
+    # Compute target split points by speech character length
+    weights = [max(1, len(sc["speech"])) for sc in scenes]
+    total_w = sum(weights)
+    target_cuts = []
+    acc = 0
+    for w in weights[:-1]:
+        acc += w
+        target_cuts.append((acc / total_w) * total_dur)
+
+    # Snap each target cut to the nearest natural silence pause if within 2.5s
+    silences = detect_silence_midpoints(full_wav)
+    cuts = []
+    prev_cut = 0.0
+    for tc in target_cuts:
+        candidates = [m for m in silences if m > prev_cut + 0.5 and abs(m - tc) <= 2.8]
+        chosen = min(candidates, key=lambda m: abs(m - tc)) if candidates else tc
+        chosen = max(prev_cut + 0.5, min(total_dur - 0.5, chosen))
+        cuts.append(chosen)
+        prev_cut = chosen
+
+    boundaries = [0.0] + cuts + [total_dur]
+    out_clips = []
+    for i in range(n):
+        s_t, e_t = boundaries[i], boundaries[i + 1]
+        clip_p = tmp / f"scene_{i}.wav"
+        run_cmd(
+            [
+                "ffmpeg",
+                "-y",
+                "-i",
+                str(full_wav),
+                "-ss",
+                f"{s_t:.3f}",
+                "-to",
+                f"{e_t:.3f}",
+                "-ar",
+                "48000",
+                "-ac",
+                "1",
+                str(clip_p),
+            ]
+        )
+        out_clips.append(clip_p)
+    return out_clips
+
+
+def launch_browser(p):
+    """Cross-platform browser launcher for Linux, Windows, and macOS."""
+    candidates = [
+        os.environ.get("CHROME_PATH", ""),
+        "/usr/bin/google-chrome",
+        "/usr/bin/chromium",
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+        "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+    ]
+    for path_str in candidates:
+        if path_str and Path(path_str).exists():
+            return p.chromium.launch(executable_path=path_str, headless=True)
+    return p.chromium.launch(headless=True)
+
+
+def render_episode(episode_path: Path, audio_files: list[Path] | None = None):
     episode = json.loads(episode_path.read_text(encoding="utf-8"))
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     out_mp4 = OUTPUT_DIR / f"{episode['id']}_minicheese_9x16.mp4"
@@ -850,11 +948,6 @@ def render_episode(episode_path: Path):
     fallback_voice = episode.get("fallbackVoice", "th-TH-PremwadeeNeural")
     rate = episode.get("rate", "+6%")
 
-    use_fola = requested_voice.lower() == "fola" and check_gemini_key_valid()
-    active_voice_label = "Fola AI Voice" if use_fola else "Premwadee Female Voice (Fallback)"
-    if requested_voice.lower() == "fola" and not use_fola:
-        print("Notice: GEMINI_API_KEY invalid or missing for Fola; using fallback female Thai voice:", fallback_voice)
-
     with tempfile.TemporaryDirectory() as tmpdir:
         tmp = Path(tmpdir)
         timeline = []
@@ -862,69 +955,89 @@ def render_episode(episode_path: Path):
         t_cursor = 0.0
         audio_inputs = []
 
-        print(f"Synthesizing narration ({active_voice_label}) for {len(episode['scenes'])} scenes...")
-        for i, scene in enumerate(episode["scenes"]):
-            wav_scene = tmp / f"scene_{i}.wav"
-            vtt_path = tmp / f"scene_{i}.vtt"
-            used_edge = False
-
-            if use_fola:
-                try:
-                    asyncio.run(_fola_live_tts(scene["speech"], wav_scene, "Fola"))
-                except Exception as exc:
-                    print(f"Fola TTS error on scene {i} ({exc}); falling back to {fallback_voice}")
-                    use_fola = False
-
-            if not use_fola:
-                mp3_path = tmp / f"scene_{i}.mp3"
-                try:
-                    run_cmd(
-                        [
-                            "edge-tts",
-                            "--voice",
-                            fallback_voice,
-                            "--rate",
-                            rate,
-                            "--text",
-                            scene["speech"],
-                            "--write-media",
-                            str(mp3_path),
-                            "--write-subtitles",
-                            str(vtt_path),
-                        ]
-                    )
-                    run_cmd(["ffmpeg", "-y", "-i", str(mp3_path), "-ar", "48000", "-ac", "1", str(wav_scene)])
-                    used_edge = True
-                except Exception as edge_exc:
-                    print(f"edge-tts unavailable on scene {i}; using gTTS female Thai fallback...")
-                    from gtts import gTTS
-                    gTTS(scene["speech"], lang="th").save(str(mp3_path))
-                    run_cmd([
-                        "ffmpeg", "-y", "-i", str(mp3_path),
-                        "-filter:a", "atempo=1.16",
-                        "-ar", "48000", "-ac", "1", str(wav_scene)
-                    ])
-                    used_edge = False
-
-            dur = get_duration(wav_scene)
-            start = t_cursor
-            speech_end = start + dur
-            end = speech_end + (OUTRO_HOLD if i == len(episode["scenes"]) - 1 else PAUSE_BETWEEN_SCENES)
-
-            timeline.append(
-                {
-                    "id": scene["id"],
-                    "start": round(start, 3),
-                    "speechEnd": round(speech_end, 3),
-                    "end": round(end, 3),
-                }
-            )
-            if used_edge:
-                captions.extend(parse_vtt(vtt_path, start))
+        if audio_files:
+            active_voice_label = "Fola AI Voice"
+            print(f"Using provided audio file(s) ({len(audio_files)}) for {len(episode['scenes'])} scenes...")
+            if len(audio_files) == 1:
+                scene_wavs = split_single_audio_to_scenes(audio_files[0], episode["scenes"], tmp)
+                scene_pause = 0.08
+            elif len(audio_files) == len(episode["scenes"]):
+                scene_wavs = []
+                for idx, af in enumerate(audio_files):
+                    w = tmp / f"scene_{idx}.wav"
+                    run_cmd(["ffmpeg", "-y", "-i", str(af), "-ar", "48000", "-ac", "1", str(w)])
+                    scene_wavs.append(w)
+                scene_pause = PAUSE_BETWEEN_SCENES
             else:
+                raise ValueError(f"Expected 1 full audio file or {len(episode['scenes'])} scene files, got {len(audio_files)}")
+
+            for i, (scene, wav_scene) in enumerate(zip(episode["scenes"], scene_wavs)):
+                dur = get_duration(wav_scene)
+                start = t_cursor
+                speech_end = start + dur
+                end = speech_end + (OUTRO_HOLD if i == len(episode["scenes"]) - 1 else scene_pause)
+                timeline.append({"id": scene["id"], "start": round(start, 3), "speechEnd": round(speech_end, 3), "end": round(end, 3)})
                 captions.append({"start": round(start, 3), "end": round(speech_end, 3), "text": scene["speech"]})
-            audio_inputs.append((wav_scene, start))
-            t_cursor = end
+                audio_inputs.append((wav_scene, start))
+                t_cursor = end
+        else:
+            use_fola = requested_voice.lower() == "fola" and check_gemini_key_valid()
+            active_voice_label = "Fola AI Voice" if use_fola else "Female Thai Voice (Fallback)"
+            if requested_voice.lower() == "fola" and not use_fola:
+                print("Notice: GEMINI_API_KEY invalid or missing for Fola; using fallback female Thai voice:", fallback_voice)
+
+            print(f"Synthesizing narration ({active_voice_label}) for {len(episode['scenes'])} scenes...")
+            for i, scene in enumerate(episode["scenes"]):
+                wav_scene = tmp / f"scene_{i}.wav"
+                vtt_path = tmp / f"scene_{i}.vtt"
+                used_edge = False
+
+                if use_fola:
+                    try:
+                        asyncio.run(_fola_live_tts(scene["speech"], wav_scene, "Fola"))
+                    except Exception as exc:
+                        print(f"Fola TTS error on scene {i} ({exc}); falling back to {fallback_voice}")
+                        use_fola = False
+
+                if not use_fola:
+                    mp3_path = tmp / f"scene_{i}.mp3"
+                    try:
+                        run_cmd(
+                            [
+                                "edge-tts",
+                                "--voice",
+                                fallback_voice,
+                                "--rate",
+                                rate,
+                                "--text",
+                                scene["speech"],
+                                "--write-media",
+                                str(mp3_path),
+                                "--write-subtitles",
+                                str(vtt_path),
+                            ]
+                        )
+                        run_cmd(["ffmpeg", "-y", "-i", str(mp3_path), "-ar", "48000", "-ac", "1", str(wav_scene)])
+                        used_edge = True
+                    except Exception:
+                        print(f"edge-tts unavailable on scene {i}; using gTTS female Thai fallback...")
+                        from gtts import gTTS
+                        gTTS(scene["speech"], lang="th").save(str(mp3_path))
+                        run_cmd(["ffmpeg", "-y", "-i", str(mp3_path), "-filter:a", "atempo=1.16", "-ar", "48000", "-ac", "1", str(wav_scene)])
+                        used_edge = False
+
+                dur = get_duration(wav_scene)
+                start = t_cursor
+                speech_end = start + dur
+                end = speech_end + (OUTRO_HOLD if i == len(episode["scenes"]) - 1 else PAUSE_BETWEEN_SCENES)
+
+                timeline.append({"id": scene["id"], "start": round(start, 3), "speechEnd": round(speech_end, 3), "end": round(end, 3)})
+                if used_edge:
+                    captions.extend(parse_vtt(vtt_path, start))
+                else:
+                    captions.append({"start": round(start, 3), "end": round(speech_end, 3), "text": scene["speech"]})
+                audio_inputs.append((wav_scene, start))
+                t_cursor = end
 
         total_duration = round(t_cursor, 3)
         total_frames = int(round(total_duration * FPS))
@@ -1023,7 +1136,7 @@ def render_episode(episode_path: Path):
         with open(ffmpeg_log, "wb") as log_f:
             proc = subprocess.Popen(enc_cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=log_f)
             with sync_playwright() as p:
-                browser = p.chromium.launch(executable_path="/usr/bin/google-chrome", headless=True)
+                browser = launch_browser(p)
                 page = browser.new_page(viewport={"width": WIDTH, "height": HEIGHT}, device_scale_factor=1)
                 page.goto(stage_html.as_uri())
                 for f_idx in range(total_frames):
@@ -1041,7 +1154,10 @@ def render_episode(episode_path: Path):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 2:
-        print("Usage: python3 studio/render_episode.py <episode.json>")
-        sys.exit(1)
-    render_episode(Path(sys.argv[1]))
+    import argparse
+
+    parser = argparse.ArgumentParser(description="MiniCheese 9:16 Studio Renderer")
+    parser.add_argument("episode", type=Path, help="Path to episode JSON file")
+    parser.add_argument("--audio", nargs="+", type=Path, default=None, help="Optional Fola/recorded audio file(s): 1 full file or 1 per scene")
+    args = parser.parse_args()
+    render_episode(args.episode, args.audio)

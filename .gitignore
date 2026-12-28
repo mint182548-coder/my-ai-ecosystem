@@ -1,0 +1,10 @@
+# Local & private handoff / runtime folders
+.venv/
+__pycache__/
+*.pyc
+New Rule/
+local-handoff/
+studio/output/*.mp4
+!studio/output/ep01_minicheese_9x16.mp4
+.DS_Store
+Thumbs.db
